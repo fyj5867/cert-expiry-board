@@ -451,9 +451,9 @@
   <footer>
     <div class="legend">
       <span><i style="background:var(--crit-strong)"></i>已過期 — 需立即處理</span>
-      <span><i style="background:var(--warn-strong)"></i>3 個月內到期 — 依規則提前通知</span>
-      <span><i style="background:var(--mid-strong)"></i>6 個月內到期 — 持續追蹤</span>
-      <span><i style="background:var(--ok-strong)"></i>正常 — 效期 &gt; 6 個月</span>
+      <span><i style="background:var(--warn-strong)"></i>90 天內到期 — 依規則提前通知</span>
+      <span><i style="background:var(--mid-strong)"></i>180 天內到期 — 持續追蹤</span>
+      <span><i style="background:var(--ok-strong)"></i>正常 — 效期 &gt; 180 天</span>
     </div>
     <b>資料來源</b>：由效期管理用的 Excel 以 <code>update-cert-board.ps1</code> 擷取「系統效期管理」「Adapter 效期管理」「Battery 效期管理」三個分頁後匯入，其餘分頁不納入效期管控。目前這台裝置的資料：<span id="src-stamp">尚未匯入</span>。<br>
     <b>這個頁面不內含任何證書資料。</b>網站是公開的，資料只存在你自己的裝置上（<code>localStorage</code>），不會上傳到任何地方。<br>
@@ -537,8 +537,25 @@
   // 「適用機型」欄填 ? / NA 的，顯示成（待補），不要把佔位符直接攤在看板上
   const applyTxt=s=>{const v=String(s==null?'':s).trim();
     return (!v||/^(NA|N\/A|ongoing|\?|-|—)$/i.test(v))?'（待補）':esc(v);};
-  const slug={'已過期':'crit','3個月內到期':'warn','6個月內到期':'mid','正常':'ok'};
-  const statusOf=d=>d<0?'已過期':d<=90?'3個月內到期':d<=180?'6個月內到期':'正常';
+  /* 狀態欄寫實際還剩多久（照日曆換算），不要再用「3個月內／6個月內」這種級距名稱 ——
+     剩 94 天被標成「6個月內到期」，看起來像還有半年。顏色還是照 90／180 天分級。 */
+  const LVL_LBL={crit:'已過期',warn:'90 天內',mid:'180 天內',ok:'正常'};
+  const lvlOf=d=>d<0?'crit':d<=90?'warn':d<=180?'mid':'ok';
+  function spanOf(dueStr,today){
+    const p=dueStr.split('/').map(Number);
+    let a=today, b=new Date(p[0],p[1]-1,p[2]), neg=false;
+    if(b<a){ const t=a; a=b; b=t; neg=true; }
+    let y=b.getFullYear()-a.getFullYear(), m=b.getMonth()-a.getMonth(), d=b.getDate()-a.getDate();
+    if(d<0){ m--; d+=new Date(b.getFullYear(),b.getMonth(),0).getDate(); }
+    if(m<0){ y--; m+=12; }
+    return {y,m,d,neg};
+  }
+  function spanTxt(s){
+    if(s.y) return s.m ? s.y+' 年 '+s.m+' 個月' : s.y+' 年';
+    if(s.m) return s.d ? s.m+' 個月又 '+s.d+' 天' : s.m+' 個月';
+    return s.d+' 天';
+  }
+  const statusOf=(due,days,today)=>days===0?'今天到期':(spanOf(due,today).neg?'已過期 ':'')+spanTxt(spanOf(due,today));
 
   const $ = id => document.getElementById(id);
   const tiles=$('cat-tiles'), box=$('groups');
@@ -567,7 +584,8 @@
       if(!r.kind) r.kind=/Adapter/.test(r.cert)?'adapter':/Battery/.test(r.cert)?'battery':'system';
       const p=r.due.split('/').map(Number);
       r.days=Math.round((new Date(p[0],p[1]-1,p[2])-today)/864e5);
-      r.status=statusOf(r.days);
+      r.lvl=lvlOf(r.days);
+      r.status=statusOf(r.due,r.days,today);
     });
 
     CATS.forEach(c=>{
@@ -580,15 +598,15 @@
 
       let list;
       if(adpByModel){
-        list=rows.map(r=>({cert:r.cert,due:r.due,days:r.days,status:r.status,
+        list=rows.map(r=>({cert:r.cert,due:r.due,days:r.days,status:r.status,lvl:r.lvl,
                            projects:[r.project],spec:r.spec,applies:r.applies}));
       }else{
-        const m={}; rows.forEach(r=>{const k=r.cert+'|'+r.due;(m[k]=m[k]||{cert:r.cert,due:r.due,days:r.days,status:r.status,projects:[]}).projects.push(r.project);});
+        const m={}; rows.forEach(r=>{const k=r.cert+'|'+r.due;(m[k]=m[k]||{cert:r.cert,due:r.due,days:r.days,status:r.status,lvl:r.lvl,projects:[]}).projects.push(r.project);});
         list=Object.values(m);
       }
       list.sort((a,b)=>a.days-b.days);
 
-      const flags=['已過期','3個月內到期','6個月內到期'].map(s=>{const n=list.filter(x=>x.status===s).length;return n?`<span class="badge ${slug[s]}">${s} ${n}</span>`:''}).join('')||'<span class="badge ok">全部正常</span>';
+      const flags=['crit','warn','mid'].map(L=>{const n=list.filter(x=>x.lvl===L).length;return n?`<span class="badge ${L}">${LVL_LBL[L]} ${n}</span>`:''}).join('')||'<span class="badge ok">全部正常</span>';
 
       const models=new Set(rows.map(r=>r.project));
       const tileNum = adpByModel ? models.size : list.length;
@@ -597,14 +615,14 @@
                                  : `${list.length} 張證書 / ${rows.length} 筆`;
       tiles.insertAdjacentHTML('beforeend',`<div class="cat-tile ${c.cls}"><div class="num">${tileNum}</div><div class="lbl">${tileLbl}</div><div class="flags">${flags}</div></div>`);
 
-      const dCls=x=>x.days<0?'neg':slug[x.status]==='warn'?'warn':slug[x.status]==='mid'?'mid':'pos';
+      const dCls=x=>x.days<0?'neg':x.lvl==='warn'?'warn':x.lvl==='mid'?'mid':'pos';
       const dTxt=x=>(x.days<0?'逾期 '+(-x.days):x.days)+' 天';
       const head = adpByModel
         ? '<tr><th>Adapter 型號</th><th>規格</th><th>認證項目</th><th>到期日</th><th>剩餘天數</th><th>狀態</th><th>適用機型（備查）</th></tr>'
         : '<tr><th>適用機型 / 型號</th><th>認證項目</th><th>到期日</th><th>剩餘天數</th><th>狀態</th></tr>';
       const body = list.map(x=> adpByModel
-        ? `<tr><td class="proj-list">${esc(x.projects[0])}</td><td>${esc(x.spec)||'—'}</td><td class="cert">${esc(x.cert)}</td><td class="due">${esc(x.due)}</td><td class="days ${dCls(x)}">${dTxt(x)}</td><td><span class="badge ${slug[x.status]}">${x.status}</span></td><td class="proj-list">${applyTxt(x.applies)}</td></tr>`
-        : `<tr><td class="proj-list">${esc(x.projects.join('、'))}</td><td class="cert">${esc(x.cert)}</td><td class="due">${esc(x.due)}</td><td class="days ${dCls(x)}">${dTxt(x)}</td><td><span class="badge ${slug[x.status]}">${x.status}</span></td></tr>`
+        ? `<tr><td class="proj-list">${esc(x.projects[0])}</td><td>${esc(x.spec)||'—'}</td><td class="cert">${esc(x.cert)}</td><td class="due">${esc(x.due)}</td><td class="days ${dCls(x)}">${dTxt(x)}</td><td><span class="badge ${x.lvl}">${x.status}</span></td><td class="proj-list">${applyTxt(x.applies)}</td></tr>`
+        : `<tr><td class="proj-list">${esc(x.projects.join('、'))}</td><td class="cert">${esc(x.cert)}</td><td class="due">${esc(x.due)}</td><td class="days ${dCls(x)}">${dTxt(x)}</td><td><span class="badge ${x.lvl}">${x.status}</span></td></tr>`
       ).join('');
 
       const sec=document.createElement('section');sec.className='group '+c.cls;

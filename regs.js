@@ -95,7 +95,7 @@ window.REGS = [
  req:"SDoC compliance information：(1) 品名、型號；(2) 符合 §15.19(a)(3) 的聲明；(3) 美國責任方的名稱、地址，以及電話或網路聯絡方式。可以放手冊或另附一張，也可以用電子版。",
  txt:"DECLARATION OF CONFORMITY according to FCC 47 Part 15 Subpart B … Responsible Party: [US responsible party] Address: … Phone Number: …",
  on:c => R(c,"us"), trig:"美國", ver:"both", seen:"部分", chk:"已對原文",
- note:"參考手冊中只有 1 本出貨版有。責任方必須在美國境內。"},
+ note:"參考手冊中有 2 本出貨版有（2026/12/23 重查）。責任方必須在美國境內。"},
 
 {id:"us-1521", reg:"us", cat:"rf", law:"FCC 47 CFR Part 15", cl:"§15.21",
  req:"未經核准的變更或改裝，可能使使用者喪失操作權。",
@@ -111,7 +111,7 @@ window.REGS = [
  req:"不要寫「5.15–5.25 GHz 限室內」：美國現行規定對 client 沒有這個限制。手冊的 indoor 聲明只適用 6 GHz 室內 AP 與 subordinate，平板（client）不用寫。",
  txt:"（應刪除的舊句）This device is operation in 5.15 – 5.25GHz frequency range, then restricted in indoor use only, Outdoor operations in the 5150~5250MHz is prohibit.",
  on:c => R(c,"us") && c.opt.wifi, trig:"美國＋Wi-Fi", ver:"both", seen:"部分", chk:"已對原文",
- note:"參考手冊中有 1 本寫了這句，美國版要刪；加拿大版要保留（RSS-247）。DFS slave 那句可以留。"},
+ note:"STD 出貨版已刪，ATEX 版與認證版還有這句（2026/12/23 重查），美國版要刪；加拿大版要保留（RSS-247）。DFS slave 那句可以留。"},
 
 {id:"us-6g", reg:"us", cat:"rf", law:"FCC 47 CFR Part 15 Subpart E", cl:"§15.407(d)(1)(v)",
  req:"5.925–7.125 GHz 不可用於控制無人機或與無人機通訊。",
@@ -195,13 +195,13 @@ window.REGS = [
  req:"5150–5250 MHz 只能在室內使用（英法雙語）。可拆式天線才要寫天線增益與 e.i.r.p.。§7.3.1.1 另規定不得在飛機上使用，建議一併寫。",
  txt:"Devices capable of operating in the band 5150–5250 MHz shall only be used indoors. … (for devices with detachable antenna(s)) the maximum antenna gain permitted …",
  on:c => R(c,"ca") && c.opt.wifi, trig:"加拿大＋Wi-Fi", ver:"both", seen:"部分", chk:"已對原文",
- note:"參考手冊中只有 1 本有，引用的 6.2.2.3 是舊版條號（Issue 3 過渡期約 2026/1/24 已結束）。"},
+ note:"參考手冊中有 2 本有（2026/12/23 重查），引用的 6.2.2.3 是舊版條號（Issue 3 過渡期約 2026/1/24 已結束）。"},
 
 {id:"ca-uas", reg:"ca", cat:"rf", law:"RSS-248 Issue 3（6 GHz）", cl:"§7.1",
  req:"不可用於控制無人機或與無人機通訊；也不可在 oil platform、飛機上使用（5925–6425 MHz 在 10,000 ft 以上的大型飛機例外）。非 VLP 設備另加 automobiles、trains、maritime vessels。client 平板不用寫 indoor-only。",
  txt:"Devices shall not be used for control of or communications with unmanned aircraft systems.",
  on:c => R(c,"ca") && c.opt.wifi6, trig:"加拿大＋6 GHz Wi-Fi", ver:"both", seen:"部分", chk:"已對原文",
- note:"參考手冊中只有 1 本有 UAS 句，其他禁用場所都沒寫。"},
+ note:"參考手冊中有 2 本 STD 出貨版有 UAS 句（2026/12/23 重查），其他禁用場所都沒寫。"},
 
 {id:"ca-fr", reg:"ca", cat:"safety", law:"CSA C22.2 No. 0；CSA C22.2 No. 62368-1", cl:"No. 0 §6.3.1（警告標示英法雙語）",
  req:"安全警語附法文：電池、adapter、RJ45、雷射。",
@@ -344,8 +344,8 @@ window.REGS = [
 {id:"tw-ncc", reg:"tw", cat:"rf", law:"NCC 低功率射頻器材技術規範 LP0002（109/7/1）", cl:"§3.8.2（另見 §5.7.9.1）",
  req:"低功率射頻器材警語（中文）。5 GHz 另有「應避免影響附近雷達系統之操作」（§5.7.9.1）。",
  txt:"取得審驗證明之低功率射頻器材，非經核准，公司、商號或使用者均不得擅自變更頻率、加大功率或變更原設計之特性及功能。低功率射頻器材之使用不得影響飛航安全及干擾合法通信；經發現有干擾現象時，應立即停用，並改善至無干擾時方得繼續使用。前述合法通信，指依電信管理法規定作業之無線電通信。低功率射頻器材須忍受合法通信或工業、科學及醫療用電波輻射性電機設備之干擾。",
- on:c => R(c,"tw") && radio(c), trig:"台灣＋有無線", ver:"both", seen:"無", chk:"部分對過",
- note:"參考手冊都沒有。原文是從 NCC PDF 的第三方副本讀的。2024 年修正的 6 GHz 條文（§5.13）還沒讀。"},
+ on:c => R(c,"tw") && radio(c), trig:"台灣＋有無線", ver:"both", seen:"部分", chk:"部分對過",
+ note:"參考手冊中只有 1 本繁中版有。原文是從 NCC PDF 的第三方副本讀的。2024 年修正的 6 GHz 條文（§5.13）還沒讀。"},
 
 {id:"tw-rohs", reg:"tw", cat:"env", law:"BSMI 公告「其他檢驗規定」（CNS 15663 §5）", cl:"公告條文（CNS 本文付費未讀）",
  req:"限用物質含有情況，標示在本體、包裝、標貼或說明書任一處即可；也可以放網頁，在上述任一處寫明網址。",

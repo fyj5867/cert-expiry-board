@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>各國標示位置表</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#1f4d5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+  :root{--bg:#f4f1ea;--card:#fff;--ink:#211d17;--sub:#6f6656;--line:#e6e0d3;--accent:#1f4d5c;--accent-ink:#fff;
+    --M:#a3261a;--M-ink:#fff;--A:#fdf0d2;--A-ink:#7a4a00;--V:#d9e8f5;--V-ink:#17496f;--N-ink:#8b8272;--Q:#eadcf3;--Q-ink:#5b2a7a;
+    --shadow:0 1px 2px rgba(33,29,23,.06),0 8px 24px -12px rgba(33,29,23,.18)}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17140f;--card:#211c15;--ink:#f1ece0;--sub:#b3a891;
+    --line:#3a3225;--accent:#8fc2cf;--accent-ink:#10242b;--M:#d9604f;--M-ink:#1d0805;--A:#4a3818;--A-ink:#f3c878;--V:#1d3a52;--V-ink:#a9d3f3;--N-ink:#8f8571;--Q:#3f2850;--Q-ink:#dcb8f2;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5)}}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    padding:env(safe-area-inset-top,0) 0 calc(40px + env(safe-area-inset-bottom,0))}
+  .wrap{max-width:1240px;margin:0 auto;padding:12px 16px}
+  header a{color:var(--sub);font-size:14px;text-decoration:none}
+  header h1{margin:4px 0 8px;font-size:25px;font-weight:900}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin:12px 0;padding:10px 16px 12px}
+  .f{display:grid;grid-template-columns:84px 1fr;gap:4px 12px;align-items:start;padding:6px 0;border-top:1px solid var(--line)}
+  .f:first-child{border-top:0}
+  .f>b{font-size:13px;color:var(--sub);padding-top:8px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{min-height:36px;padding:0 12px;font:inherit;font-size:13.5px;font-weight:700;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--sub);cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 6px}
+  .bar .sp{flex:1}
+  .btn{min-height:38px;padding:0 14px;font:inherit;font-size:13.5px;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  .bar input{font:inherit;font-size:14px;min-height:38px;width:190px;max-width:100%;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+  .key{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:4px 0 8px;align-items:center}
+  .st{display:inline-block;min-width:54px;padding:4px 8px;border-radius:7px;font-size:13px;font-weight:800;text-align:center;border:1px solid transparent;background:none;font-family:inherit;line-height:1.3;white-space:nowrap}
+  button.st{min-height:34px;cursor:pointer}
+  .st.M{background:var(--M);color:var(--M-ink)}.st.A{background:var(--A);color:var(--A-ink)}.st.V{background:var(--V);color:var(--V-ink)}
+  .st.N{color:var(--N-ink);font-weight:500}.st.Q{background:var(--Q);color:var(--Q-ink)}
+  .st.mine{border:2px dashed var(--ink)}
+  .tw{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  @media(min-width:900px){.tw{max-height:calc(100vh - 24px)}}
+  table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+  th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  thead th{position:sticky;top:0;z-index:2;background:var(--card);font-size:12.5px;color:var(--sub);border-bottom:2px solid var(--accent);white-space:nowrap}
+  .c{text-align:center}
+  tr.g td{background:var(--bg);font-weight:900;font-size:14.5px;color:var(--accent);padding:8px 10px}
+  tr.g td small{font-weight:500;color:var(--sub);margin-left:8px}
+  .logo{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:32px;background:#fff;border-radius:5px;padding:2px 4px;color:#111;font-size:12px;font-weight:800;border:1px solid var(--line);white-space:nowrap}
+  .logo img,.logo svg{height:26px;width:auto;display:block}
+  .logo.t{background:none;border:0;color:var(--sub);font-weight:500}
+  .it{font-weight:700;background:none;border:0;padding:0;font-family:inherit;font-size:14px;color:inherit;text-align:left;cursor:pointer;line-height:1.4}
+  .it:hover{text-decoration:underline}
+  .sub{display:block;font-size:12px;color:var(--sub);font-weight:400}
+  .law{font-size:12.5px;line-height:1.4}
+  .un{color:var(--Q-ink);font-size:11.5px;font-weight:700;white-space:nowrap}
+  tr.d td{background:var(--bg);font-size:13.5px;line-height:1.65}
+  tr.d p{margin:3px 0;max-width:88ch;overflow-wrap:anywhere}
+  tr.d .q{border-left:3px solid var(--accent);padding-left:10px}
+  tr.d a{color:var(--accent)}
+  tr.d input{font:inherit;font-size:14px;width:100%;max-width:560px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+  h2{font-size:17px;margin:26px 0 6px}
+  .info{color:var(--sub);font-size:13px;margin:4px 0 8px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;z-index:9}
+  @media(max-width:640px){
+    .f{grid-template-columns:1fr}.f>b{padding-top:0}
+    #main thead{display:none}
+    #main,#main tbody{display:block}
+    #main tr.r{display:grid;grid-template-columns:auto repeat(3,1fr);gap:4px 6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+    #main tr.r td{border:0;padding:0}
+    #main tr.r .c-it{grid-column:2/5;grid-row:1}#main tr.r .c-lg{grid-column:1;grid-row:1}
+    #main tr.r .c-law{grid-column:1/5;grid-row:3}
+    #main tr.r .c-s{grid-row:2;text-align:left}
+    #main tr.r .c-s::before{content:attr(data-h);display:block;font-size:11px;color:var(--sub)}
+    #main tr.r .c-s:nth-of-type(3){grid-column:1/3}
+    #main tr.g,#main tr.d{display:block}#main tr.g td,#main tr.d td{display:block}
+    .st{width:100%}.key .st{width:auto}
+    .logo{margin-right:4px}
+  }
+  @media print{
+    body{background:#fff;padding:0;font-size:10px}.noprint,.toast{display:none!important}
+    .wrap{max-width:none;padding:0}.tw{border:0;box-shadow:none;overflow:visible;max-height:none}
+    table{font-size:9.5px}th,td{padding:3px 5px}thead{display:table-header-group}thead th{position:static}tr{break-inside:avoid}
+    .st{font-size:9.5px;min-width:42px;padding:2px 4px;min-height:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .logo img,.logo svg{height:18px}.logo{height:22px}
+    @page{size:A4 landscape;margin:10mm}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="noprint" href="./index.html">‹ 安規工具</a>
+    <h1>各國標示位置表</h1>
+  </header>
+  <section class="card noprint" id="cfg"></section>
+  <p class="info" id="now"></p>
+  <div class="key" id="key"></div>
+  <div class="bar noprint">
+    <input id="q" type="search" placeholder="找法規、LOGO、項目" aria-label="搜尋">
+    <button class="chip" id="onlyM" aria-pressed="false">只看必須</button>
+    <button class="chip" id="onlyQ" aria-pressed="false">只看待確認</button>
+    <span class="sp"></span>
+    <button class="btn" id="add">加自訂列</button>
+    <button class="btn" id="csv">匯出 CSV</button>
+    <button class="btn" id="prt">列印</button>
+    <button class="btn" id="rst">還原我改過的</button>
+  </div>
+  <div class="tw"><table id="main"><thead><tr><th>LOGO</th><th>項目</th><th class="c">PRODUCT LABEL</th><th class="c">CARTON</th><th class="c">MANUAL</th><th>法規／條號</th></tr></thead><tbody id="tb"></tbody></table></div>
+
+  <h2>出貨版與認證版的差異</h2>
+  <p class="info">出貨版照 PP product spec。認證版照送審組態。ATEX 版的防爆內容兩版都要跟證書一致。</p>
+  <div class="tw"><table id="diff"><thead><tr><th>項目</th><th>出貨版</th><th>認證版</th><th>ATEX 版另外注意</th></tr></thead><tbody id="df"></tbody></table></div>
+</div>
+
+<script src="./sync.js"></script>
+<script src="./store.js"></script>
+<script src="./regs.js"></script>
+<script src="./marks.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AREAS = MARK_AREAS.filter(a=>a[0]!=="all"&&a[0]!=="pack"), CATS = MARK_CATS;
+const REG = Object.fromEntries(REGS.map(r=>[r.id,r]));
+const OPTS = [["wifi","Wi-Fi"],["wifi6","Wi-Fi 6 GHz"],["bt","Bluetooth"],["wwan","WWAN"],["nfc","NFC"],["hostid","整機有自己的 FCC／IC ID"],["elabel","用 e-label"],
+  ["scan","Barcode scanner"],["dvd","光碟機"],["coin","Coin cell（RTC）"],["pd","USB PD 充電"],["consumer","賣給一般消費者"],["estar","ENERGY STAR"],["p65","Prop 65 需警語"],["spare","另附備用電池"],["gift","有彩盒"]];
+const ST = {M:"必須",A:"擇一",V:"自定義",N:"NA","?":"待確認"}, CYC = ["M","A","V","N","?"];
+const DEF = () => ({v:"std",ship:true,cls:"tablet",reg:{us:1,ca:1,eu:1},cat:Object.fromEntries(CATS.map(c=>[c[0],1])),
+  f:{wifi:1,bt:1,wwan:1,nfc:1,pd:1},off:{},mine:{},memo:{},own:[]});
+const KEY = "sq.marking.v1";
+let S = DEF(), open = {}, onlyM = false, onlyQ = false;
+(function load(){
+  let d=null; try{d=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(!d) try{d=SQStore.getConfig("marking")}catch(e){}
+  if(d&&typeof d==="object") for(const k in S) if(d[k]!==undefined) S[k]=d[k];
+})();
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} try{SQStore.setConfig("marking",S)}catch(e){} }
+function toast(m){const e=document.createElement("div");e.className="toast";e.setAttribute("role","status");e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+
+/* 認證版維持 No PD：送審資料不出現 USB PD */
+const ctx = () => ({v:S.v,ship:S.ship,cls:S.cls,reg:S.reg,f:Object.assign({},S.f,S.ship?{}:{pd:0},S.cls==="tablet"?{dvd:0}:{})});
+const areaOn = a => a==="all"||a==="pack"||!!S.reg[a];
+const all = () => MK.rows.concat(S.own.map(o=>Object.assign({cat:"safety",cert:"自訂",logo:"文字",law:"自訂",cl:"",L:"V",C:"V",M:"V",ok:1,trig:"自訂",own:1,on:()=>true},o)));
+const base = () => {const c=ctx();return all().filter(r=>areaOn(r.reg)&&r.on(c)&&!(r.ver==="ship"&&!S.ship))};
+const certKey = r => r.reg+"|"+r.cert;
+const val = (r,p) => (S.mine[r.id]&&S.mine[r.id][p])||r[p];
+function visible(){
+  const q=$("q").value.trim().toLowerCase();
+  return base().filter(r=>S.cat[r.cat]&&!S.off[certKey(r)]
+    &&(!onlyM||["L","C","M"].some(p=>val(r,p)==="M"))
+    &&(!onlyQ||r.ok<1||["L","C","M"].some(p=>val(r,p)==="?"))
+    &&(!q||[r.item,r.law,r.cl,r.cert,r.logo,r.note,r.txt].join(" ").toLowerCase().includes(q)));
+}
+
+/* ── LOGO：png 在 marks/，其餘用簡圖或文字 ── */
+const PNG = new Set(["batt-tw","bsmi","ccc","ce","coin","eac","ex","fcc","ldpe4","ncc","pap20","rcm","ua","ukca","vcci","weee"]);
+const SVG = {
+ laser:'<svg viewBox="0 0 40 34" role="img" aria-label="雷射警告"><path d="M20 2 38 32H2Z" fill="#ffd400" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><circle cx="17" cy="22" r="3"/><path d="M17 22H31M17 22l-6-5M17 22l-6 5M17 22v-8M17 22v7" stroke="#111" stroke-width="1.4"/></svg>',
+ restrict:'<svg viewBox="0 0 66 34" role="img" aria-label="使用限制國家"><rect x="1" y="1" width="64" height="32" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M4 10c5-3 9-2 11 0 2-2 6-3 11 0v14c-5-3-9-2-11 0-2-2-6-3-11 0Z" fill="none" stroke="#111" stroke-width="1.6"/><path d="M15 10v14" stroke="#111"/><text x="31" y="15" font-size="9" font-family="Arial" font-weight="700">AT BE</text><text x="31" y="27" font-size="9" font-family="Arial" font-weight="700">BG …</text></svg>',
+ charger:'<svg viewBox="0 0 40 34" role="img" aria-label="不附充電器"><rect x="6" y="10" width="16" height="14" rx="2" fill="none" stroke="#111" stroke-width="2"/><path d="M10 10V5M18 10V5M22 17h12" stroke="#111" stroke-width="2"/><path d="M4 31 36 3" stroke="#111" stroke-width="2.5"/></svg>',
+ pdlabel:'<svg viewBox="0 0 58 34" role="img" aria-label="充電功率標示"><rect x="1" y="4" width="56" height="26" rx="4" fill="none" stroke="#111" stroke-width="2"/><text x="29" y="16" text-anchor="middle" font-size="10" font-family="Arial" font-weight="700">XX–YY W</text><text x="29" y="26" text-anchor="middle" font-size="8" font-family="Arial" font-weight="700">USB PD</text></svg>',
+ fragile:'<svg viewBox="0 0 30 34" role="img" aria-label="易碎"><path d="M7 3h16l-2 11a6 6 0 0 1-12 0ZM15 20v9M9 31h12" fill="none" stroke="#111" stroke-width="2.4"/><path d="m15 3-2 5 4 3-2 4" fill="none" stroke="#111" stroke-width="1.5"/></svg>',
+ up:'<svg viewBox="0 0 34 34" role="img" aria-label="向上"><path d="M10 27V6M5 11l5-6 5 6M24 27V6M19 11l5-6 5 6M3 31h28" fill="none" stroke="#111" stroke-width="2.6"/></svg>',
+ dry:'<svg viewBox="0 0 34 34" role="img" aria-label="防潮"><path d="M4 19a13 13 0 0 1 26 0ZM17 19v9a3 3 0 0 1-6 0" fill="none" stroke="#111" stroke-width="2.4"/><path d="M8 3v3M17 1v3M26 3v3" stroke="#111" stroke-width="2"/></svg>',
+ stack:'<svg viewBox="0 0 34 34" role="img" aria-label="堆疊層數"><rect x="7" y="4" width="20" height="9" fill="none" stroke="#111" stroke-width="2"/><rect x="7" y="21" width="20" height="9" fill="#111"/><text x="17" y="20" font-size="9" text-anchor="middle" font-family="Arial" font-weight="700">n</text></svg>',
+ lith:'<svg viewBox="0 0 44 34" role="img" aria-label="鋰電池標記"><rect x="2" y="2" width="40" height="30" fill="#fff" stroke="#c8102e" stroke-width="3" stroke-dasharray="4 2"/><rect x="11" y="9" width="8" height="12" fill="#111"/><rect x="22" y="9" width="8" height="12" fill="none" stroke="#111" stroke-width="1.5"/><text x="22" y="29" text-anchor="middle" font-size="7" font-family="Arial" font-weight="700">UN____</text></svg>'};
+function logo(k){
+  if(PNG.has(k)) return `<span class="logo"><img src="./marks/${k}.png" alt="${k.toUpperCase()}"></span>`;
+  if(SVG[k]) return `<span class="logo">${SVG[k]}</span>`;
+  if(k==="文字"||k==="—"||k==="圖示說明") return `<span class="logo t">${esc(k)}</span>`;
+  return `<span class="logo">${esc({giteki:"技適〒",kc:"KC",efup:"ⓔ／(10)"}[k]||k)}</span>`;
+}
+
+function chip(g,k,t,on){return `<button class="chip" data-g="${g}" data-k="${esc(k)}" aria-pressed="${!!on}">${esc(t)}</button>`}
+function drawCfg(){
+  const c=[]; const row=(t,h)=>c.push(`<div class="f"><b>${t}</b><div class="chips">${h}</div></div>`);
+  row("版本",chip("v","std","STD（不含 C1D2、ATEX）",S.v==="std")+chip("v","c1d2","C1D2 版",S.v==="c1d2")+chip("v","atex","ATEX 版",S.v==="atex"));
+  row("用途",chip("ship","1","出貨版",S.ship)+chip("ship","0","安規認證版",!S.ship));
+  row("機型",chip("cls","tablet","平板",S.cls==="tablet")+chip("cls","notebook","筆電",S.cls==="notebook"));
+  row("銷售地區",AREAS.map(a=>chip("reg",a[0],a[1],S.reg[a[0]])).join("")+chip("regall","1","全選",false)+chip("regall","0","全清",false));
+  row("組態",OPTS.filter(o=>o[0]!=="dvd"||S.cls==="notebook").map(o=>(o[0]==="pd"&&!S.ship)?`<button class="chip" disabled title="認證版維持 No PD">USB PD 充電（認證版不放）</button>`:chip("f",o[0],o[1],S.f[o[0]])).join(""));
+  row("類別",CATS.map(a=>chip("cat",a[0],a[1],S.cat[a[0]])).join(""));
+  const m=new Map(); base().forEach(r=>{if(!m.has(certKey(r)))m.set(certKey(r),r)});
+  const names=Object.fromEntries(MARK_AREAS), by={};
+  m.forEach((r,k)=>(by[r.reg]=by[r.reg]||[]).push(chip("off",k,r.cert,!S.off[k])));
+  c.push(`<div class="f"><b>申請認證</b><details${certOpen?" open":""} id="cd"><summary style="cursor:pointer;min-height:36px;display:flex;align-items:center;font-size:13.5px;color:var(--accent);font-weight:700">已依地區與組態帶出 ${[...m.keys()].filter(k=>!S.off[k]).length}／${m.size} 項，點開可取消</summary>${MARK_AREAS.filter(a=>by[a[0]]).map(a=>`<div class="chips" style="margin:4px 0 8px;align-items:center"><span style="font-size:13px;color:var(--sub);width:84px">${a[1]}</span>${by[a[0]].join("")}</div>`).join("")}</details></div>`);
+  $("cfg").innerHTML=c.join("");
+  $("cd").addEventListener("toggle",e=>certOpen=e.target.open);
+}
+let certOpen=false;
+
+function detail(r){
+  const g=REG[r.rg], h=[];
+  h.push(`<p><b>適用條件：</b>${esc(r.trig)}</p>`);
+  if(r.note) h.push(`<p>${esc(r.note)}</p>`);
+  if(r.q) h.push(`<p class="q">條文：「${esc(r.q)}」</p>`);
+  if(r.txt) h.push(`<p class="q">標示文字：${esc(r.txt)}</p>`);
+  if(g&&g.txt&&!/參考手冊|沿用說明書/.test(g.txt)) h.push(`<p class="q">說明書原句：${esc(g.txt)}</p>`);
+  if(r.url) h.push(`<p><a href="${esc(r.url)}" target="_blank" rel="noopener">看法規原文</a></p>`);
+  h.push(`<p><input data-memo="${esc(r.id)}" placeholder="我的備註" aria-label="我的備註" value="${esc(S.memo[r.id]||"")}"></p>`);
+  if(r.own) h.push(`<p><button class="btn" data-del="${esc(r.id)}">刪除這列</button></p>`);
+  return `<tr class="d"><td colspan="6">${h.join("")}</td></tr>`;
+}
+const H={L:"LABEL",C:"CARTON",M:"MANUAL"};
+function cell(r,p){
+  const v=val(r,p), mine=S.mine[r.id]&&S.mine[r.id][p]&&S.mine[r.id][p]!==r[p];
+  return `<td class="c c-s" data-h="${H[p]}"><button class="st ${v==="?"?"Q":v}${mine?" mine":""}" data-id="${esc(r.id)}" data-p="${p}" title="點一下切換${mine?"；原本是「"+ST[r[p]]+"」":""}" aria-label="${esc(r.item)} ${H[p]} ${ST[v]}">${ST[v]}</button></td>`;
+}
+function drawTable(){
+  const v=visible(), out=[]; let n={M:0,Q:0};
+  MARK_AREAS.forEach(([a,t])=>{
+    const rs=v.filter(r=>r.reg===a); if(!rs.length) return;
+    out.push(`<tr class="g"><td colspan="6">${t}<small>${rs.length} 項</small></td></tr>`);
+    CATS.forEach(([k,ct])=>rs.filter(r=>r.cat===k).forEach(r=>{
+      if(["L","C","M"].some(p=>val(r,p)==="?")||r.ok<1) n.Q++;
+      out.push(`<tr class="r"><td class="c-lg">${logo(r.logo)}</td><td class="c-it"><button class="it" data-open="${esc(r.id)}" aria-expanded="${!!open[r.id]}">${esc(r.item)}</button><span class="sub">${ct} · ${esc(r.cert)}${r.trig&&r.trig!=="所有組態"&&!r.own?" · "+esc(r.trig):""}${S.memo[r.id]?" · 備註："+esc(S.memo[r.id]):""}</span></td>${cell(r,"L")}${cell(r,"C")}${cell(r,"M")}<td class="law c-law">${esc(r.law)}<span class="sub">${esc(r.cl.replace(/（?待對原文）?/,""))}${r.ok<1?` <span class="un">${r.ok?"部分對過":"待對原文"}</span>`:""}</span></td></tr>`);
+      if(open[r.id]) out.push(detail(r));
+    }));
+  });
+  $("tb").innerHTML=out.join("")||`<tr><td colspan="6" style="padding:24px">沒有符合的項目。請多選一個地區，或清掉搜尋字。</td></tr>`;
+  $("now").textContent=`${{std:"STD（不含 C1D2、ATEX）",c1d2:"C1D2 版",atex:"ATEX 版"}[S.v]}／${S.ship?"出貨版":"安規認證版"}／${S.cls==="tablet"?"平板":"筆電"}／${AREAS.filter(a=>S.reg[a[0]]).map(a=>a[1]).join("、")||"未選地區"}。共 ${v.length} 項，${n.Q} 項還沒完整對到原文。`;
+}
+function drawDiff(){
+  $("df").innerHTML=MARK_DIFF.map(d=>`<tr><td><b>${esc(d[0])}</b></td><td>${esc(d[1])}</td><td>${esc(d[2])}</td><td>${esc(d[3]||"—")}</td></tr>`).join("");
+}
+$("key").innerHTML=[["M","一定要放"],["A","標「擇一」的位置選一處"],["V","自願，可放可不放"],["N","不用放"],["?","還沒查到依據"]].map(k=>`<span><span class="st ${k[0]==="?"?"Q":k[0]}">${ST[k[0]]}</span> ${k[1]}</span>`).join("")+`<span class="noprint">點格子可以改；虛線框是你改過的。點項目名稱看條文。</span>`;
+function draw(){drawCfg();drawTable()}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return; const d=b.dataset;
+  if(d.g){
+    const k=d.k;
+    if(d.g==="v"||d.g==="cls") S[d.g]=k;
+    else if(d.g==="ship") S.ship=k==="1";
+    else if(d.g==="regall") S.reg=k==="1"?Object.fromEntries(AREAS.map(a=>[a[0],1])):{};
+    else {S[d.g][k]=S[d.g][k]?0:1; if(d.g==="f"&&k==="wifi6"&&S.f.wifi6) S.f.wifi=1; if(d.g==="f"&&k==="wifi"&&!S.f.wifi) S.f.wifi6=0;}
+    save();draw();
+    const f=[...document.querySelectorAll(".chip[data-g]")].find(x=>x.dataset.g===d.g&&x.dataset.k===k); if(f) f.focus({preventScroll:true});
+  } else if(d.p){
+    const r=all().find(x=>x.id===d.id), nx=CYC[(CYC.indexOf(val(r,d.p))+1)%CYC.length];
+    const m=S.mine[r.id]=S.mine[r.id]||{}; if(nx===r[d.p]) delete m[d.p]; else m[d.p]=nx; if(!Object.keys(m).length) delete S.mine[r.id];
+    save();drawTable();
+    const f=[...document.querySelectorAll("[data-p]")].find(x=>x.dataset.id===d.id&&x.dataset.p===d.p); if(f) f.focus({preventScroll:true});
+  } else if(d.open){ open[d.open]=!open[d.open]; drawTable(); }
+  else if(d.del){ S.own=S.own.filter(o=>o.id!==d.del); delete S.mine[d.del]; delete S.memo[d.del]; save();draw(); }
+  else if(b.id==="onlyM"){onlyM=!onlyM;b.setAttribute("aria-pressed",onlyM);drawTable()}
+  else if(b.id==="onlyQ"){onlyQ=!onlyQ;b.setAttribute("aria-pressed",onlyQ);drawTable()}
+  else if(b.id==="add"){
+    const t=prompt("自訂項目名稱（例：客戶指定 LOGO）"); if(!t||!t.trim()) return;
+    const id="own-"+Date.now(); S.own.push({id,reg:"all",item:t.trim()}); $("q").value=""; onlyM=onlyQ=false; $("onlyM").setAttribute("aria-pressed",false);$("onlyQ").setAttribute("aria-pressed",false); S.cat.safety=1; open[id]=true; save();draw(); toast("已加在「共通」，點格子改狀態");
+  }
+  else if(b.id==="rst"){ if(!Object.keys(S.mine).length) return toast("沒有改過的格子"); if(confirm("把改過的格子還原成預設？備註和自訂列會保留。")){S.mine={};save();drawTable()} }
+  else if(b.id==="prt") print();
+  else if(b.id==="csv") csv();
+});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.memo; if(k){const t=e.target.value.trim(); if(t) S.memo[k]=t; else delete S.memo[k]; save();drawTable()}});
+$("q").addEventListener("input",drawTable);
+function csv(){
+  const A=Object.fromEntries(MARK_AREAS),C=Object.fromEntries(CATS);
+  const q=s=>{s=String(s==null?"":s); if(/^[=+\-@]/.test(s)) s="'"+s; return '"'+s.replace(/"/g,'""')+'"'};
+  const rows=[["地區","類別","認證","項目","PRODUCT LABEL","CARTON","MANUAL","法規","條號","適用條件","核對","說明","標示文字","我的備註","原文"]];
+  visible().forEach(r=>rows.push([A[r.reg],C[r.cat],r.cert,r.item,ST[val(r,"L")],ST[val(r,"C")],ST[val(r,"M")],r.law,r.cl,r.trig,r.ok===1?"已對原文":r.ok?"部分對過":"待對原文",r.note,r.txt,S.memo[r.id],r.url]));
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv"}));
+  const t=new Date(), p=n=>String(n).padStart(2,"0");
+  a.download=`標示位置表_${S.v.toUpperCase()}_${S.ship?"出貨版":"認證版"}_${t.getFullYear()}${p(t.getMonth()+1)}${p(t.getDate())}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast("已匯出 "+(rows.length-1)+" 列");
+}
+drawDiff();draw();
+if("serviceWorker" in navigator&&location.protocol!=="file:") addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+})();
+</script>
+</body>
+</html>
